@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepTracker — 6-Month Backend + Applied AI Switch Tracker</title>
+  <meta name="description" content="Interactive 6-month (24-week) tracker for DSA, Java/Spring Boot/PostgreSQL, System Design (LLD/HLD), Applied AI projects, and job-switch pipeline." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><path d='M28 52 L44 68 L74 34' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('preptracker_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #16a34a;
+      --chart-6: #db2777;
+    }
+    :root.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #162032;
+      --sidebar: #0f172a;
+      --border: #263449;
+      --card-border: #233044;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #f1f5f9;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #06b6d4;
+      --chart-3: #a78bfa;
+      --chart-4: #f59e0b;
+      --chart-5: #22c55e;
+      --chart-6: #f472b6;
+    }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .badge-success {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    }
+    .badge-warning {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent);
+    }
+    .badge-error {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 32%, transparent);
+    }
+    .badge-primary {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+    }
+    .badge-muted {
+      background: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+    .tab-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .progress-track {
+      background: color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
+              PrepTracker · 6-Month Backend + AI Switch
+            </h1>
+            <span class="text-xs px-2 py-0.5 rounded-full badge-primary font-medium">TCS Digital → SDE-2 / Applied AI</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Java · Spring Boot · PostgreSQL · DSA · LLD/HLD · Production AI Projects (24-Week Plan)
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap no-print">
+          <button id="toggle-tools-btn" type="button" class="sm:hidden text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-medium">
+            Settings &amp; Export
+          </button>
+          <div id="header-tools" class="hidden sm:flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5">
+              <span>Start:</span>
+              <input id="start-date-input" type="date" class="bg-transparent text-[var(--foreground)] text-xs focus:outline-none" />
+            </label>
+            <button id="theme-toggle-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-85">
+              Theme
+            </button>
+            <button id="export-json-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-85">
+              Export JSON
+            </button>
+            <label class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-85 cursor-pointer">
+              Import
+              <input id="import-json-input" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="export-md-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-85">
+              Download MD
+            </button>
+            <button id="reset-btn" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--error)] bg-[var(--content)] hover:opacity-85">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div id="kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 no-print" id="tab-bar" role="tablist"></nav>
+
+    <!-- Tab Panels -->
+    <main id="tab-content" class="min-w-0"></main>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 hidden z-50 px-3.5 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shadow-lg"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'tcs_6m_backend_ai_tracker_v1';
+
+      // ---------- SEED DATA ----------
+
+      const DSA_PATTERNS = [
+        {
+          id: 'arrays', name: 'Arrays & Hashing', target: 12, month: 1,
+          problems: [
+            { id: 'dsa-1', title: 'Two Sum', diff: 'Easy', tag: 'HashMap' },
+            { id: 'dsa-2', title: 'Group Anagrams', diff: 'Medium', tag: 'Hashing' },
+            { id: 'dsa-3', title: 'Top K Frequent Elements', diff: 'Medium', tag: 'Bucket Sort' },
+            { id: 'dsa-4', title: 'Product of Array Except Self', diff: 'Medium', tag: 'Prefix/Suffix' },
+            { id: 'dsa-5', title: 'Longest Consecutive Sequence', diff: 'Medium', tag: 'HashSet' },
+            { id: 'dsa-6', title: 'Subarray Sum Equals K', diff: 'Medium', tag: 'Prefix Sum' }
+          ]
+        },
+        {
+          id: 'twopointers', name: 'Two Pointers', target: 8, month: 1,
+          problems: [
+            { id: 'dsa-7', title: 'Valid Palindrome', diff: 'Easy', tag: 'Two Pointers' },
+            { id: 'dsa-8', title: '3Sum', diff: 'Medium', tag: 'Sorting + 2P' },
+            { id: 'dsa-9', title: 'Container With Most Water', diff: 'Medium', tag: 'Greedy 2P' },
+            { id: 'dsa-10', title: 'Trapping Rain Water', diff: 'Hard', tag: '2P / Monotonic' }
+          ]
+        },
+        {
+          id: 'slidingwindow', name: 'Sliding Window', target: 10, month: 1,
+          problems: [
+            { id: 'dsa-11', title: 'Best Time to Buy & Sell Stock', diff: 'Easy', tag: 'Window' },
+            { id: 'dsa-12', title: 'Longest Substring Without Repeating Chars', diff: 'Medium', tag: 'Variable Window' },
+            { id: 'dsa-13', title: 'Longest Repeating Character Replacement', diff: 'Medium', tag: 'Freq Map' },
+            { id: 'dsa-14', title: 'Minimum Window Substring', diff: 'Hard', tag: 'Shrinking Window' },
+            { id: 'dsa-15', title: 'Sliding Window Maximum', diff: 'Hard', tag: 'Monotonic Deque' }
+          ]
+        },
+        {
+          id: 'stack', name: 'Stack & Monotonic Stack', target: 9, month: 1,
+          problems: [
+            { id: 'dsa-16', title: 'Valid Parentheses', diff: 'Easy', tag: 'Stack' },
+            { id: 'dsa-17', title: 'Min Stack', diff: 'Medium', tag: 'Design' },
+            { id: 'dsa-18', title: 'Daily Temperatures', diff: 'Medium', tag: 'Monotonic Stack' },
+            { id: 'dsa-19', title: 'Car Fleet', diff: 'Medium', tag: 'Sorting + Stack' },
+            { id: 'dsa-20', title: 'Largest Rectangle in Histogram', diff: 'Hard', tag: 'Monotonic Stack' }
+          ]
+        },
+        {
+          id: 'binarysearch', name: 'Binary Search', target: 10, month: 1,
+          problems: [
+            { id: 'dsa-21', title: 'Search in Rotated Sorted Array', diff: 'Medium', tag: 'Modified BS' },
+            { id: 'dsa-22', title: 'Find Minimum in Rotated Sorted Array', diff: 'Medium', tag: 'Modified BS' },
+            { id: 'dsa-23', title: 'Koko Eating Bananas', diff: 'Medium', tag: 'BS on Answer' },
+            { id: 'dsa-24', title: 'Time Based Key-Value Store', diff: 'Medium', tag: 'BS + Design' },
+            { id: 'dsa-25', title: 'Median of Two Sorted Arrays', diff: 'Hard', tag: 'Partition BS' }
+          ]
+        },
+        {
+          id: 'linkedlist', name: 'Linked List', target: 10, month: 1,
+          problems: [
+            { id: 'dsa-26', title: 'Reverse Linked List', diff: 'Easy', tag: 'Pointers' },
+            { id: 'dsa-27', title: 'Reorder List', diff: 'Medium', tag: 'Fast/Slow + Merge' },
+            { id: 'dsa-28', title: 'Copy List with Random Pointer', diff: 'Medium', tag: 'HashMap / Interleave' },
+            { id: 'dsa-29', title: 'LRU Cache', diff: 'Medium', tag: 'DLL + HashMap' },
+            { id: 'dsa-30', title: 'Merge K Sorted Lists', diff: 'Hard', tag: 'Heap / D&C' },
+            { id: 'dsa-31', title: 'Reverse Nodes in k-Group', diff: 'Hard', tag: 'Pointer Surgery' }
+          ]
+        },
+        {
+          id: 'trees', name: 'Trees & BST', target: 16, month: 2,
+          problems: [
+            { id: 'dsa-32', title: 'Diameter of Binary Tree', diff: 'Easy', tag: 'DFS' },
+            { id: 'dsa-33', title: 'Binary Tree Level Order Traversal', diff: 'Medium', tag: 'BFS' },
+            { id: 'dsa-34', title: 'Lowest Common Ancestor of Binary Tree', diff: 'Medium', tag: 'DFS' },
+            { id: 'dsa-35', title: 'Validate Binary Search Tree', diff: 'Medium', tag: 'BST Bounds' },
+            { id: 'dsa-36', title: 'Kth Smallest Element in a BST', diff: 'Medium', tag: 'Inorder' },
+            { id: 'dsa-37', title: 'Construct Tree from Preorder & Inorder', diff: 'Medium', tag: 'Recursion' },
+            { id: 'dsa-38', title: 'Binary Tree Maximum Path Sum', diff: 'Hard', tag: 'Tree DP' },
+            { id: 'dsa-39', title: 'Serialize and Deserialize Binary Tree', diff: 'Hard', tag: 'BFS/DFS' }
+          ]
+        },
+        {
+          id: 'tries', name: 'Tries', target: 4, month: 2,
+          problems: [
+            { id: 'dsa-40', title: 'Implement Trie (Prefix Tree)', diff: 'Medium', tag: 'Design' },
+            { id: 'dsa-41', title: 'Design Add and Search Words', diff: 'Medium', tag: 'Trie + DFS' },
+            { id: 'dsa-42', title: 'Word Search II', diff: 'Hard', tag: 'Trie + Backtracking' }
+          ]
+        },
+        {
+          id: 'heap', name: 'Heap / Priority Queue', target: 9, month: 2,
+          problems: [
+            { id: 'dsa-43', title: 'Kth Largest Element in an Array', diff: 'Medium', tag: 'Min-Heap / QuickSelect' },
+            { id: 'dsa-44', title: 'Task Scheduler', diff: 'Medium', tag: 'Max-Heap + Cooldown' },
+            { id: 'dsa-45', title: 'Design Twitter', diff: 'Medium', tag: 'K-way Merge' },
+            { id: 'dsa-46', title: 'Find Median from Data Stream', diff: 'Hard', tag: 'Two Heaps' }
+          ]
+        },
+        {
+          id: 'backtracking', name: 'Backtracking', target: 9, month: 2,
+          problems: [
+            { id: 'dsa-47', title: 'Subsets & Subsets II', diff: 'Medium', tag: 'Include/Exclude' },
+            { id: 'dsa-48', title: 'Combination Sum', diff: 'Medium', tag: 'Decision Tree' },
+            { id: 'dsa-49', title: 'Permutations', diff: 'Medium', tag: 'Swapping/Visited' },
+            { id: 'dsa-50', title: 'Word Search', diff: 'Medium', tag: 'Grid DFS' },
+            { id: 'dsa-51', title: 'N-Queens', diff: 'Hard', tag: 'Constraint Pruning' }
+          ]
+        },
+        {
+          id: 'graphs', name: 'Graphs (BFS/DFS/Shortest Path)', target: 18, month: 3,
+          problems: [
+            { id: 'dsa-52', title: 'Number of Islands', diff: 'Medium', tag: 'Grid BFS/DFS' },
+            { id: 'dsa-53', title: 'Clone Graph', diff: 'Medium', tag: 'BFS/DFS + Map' },
+            { id: 'dsa-54', title: 'Rotting Oranges', diff: 'Medium', tag: 'Multi-source BFS' },
+            { id: 'dsa-55', title: 'Course Schedule I & II', diff: 'Medium', tag: 'Topological Sort' },
+            { id: 'dsa-56', title: 'Number of Connected Components / Union-Find', diff: 'Medium', tag: 'DSU' },
+            { id: 'dsa-57', title: 'Network Delay Time', diff: 'Medium', tag: 'Dijkstra' },
+            { id: 'dsa-58', title: 'Cheapest Flights Within K Stops', diff: 'Medium', tag: 'Bellman-Ford / BFS' },
+            { id: 'dsa-59', title: 'Word Ladder', diff: 'Hard', tag: 'Shortest Path BFS' },
+            { id: 'dsa-60', title: 'Alien Dictionary', diff: 'Hard', tag: 'Topo Sort' }
+          ]
+        },
+        {
+          id: 'dp1d', name: '1D Dynamic Programming', target: 14, month: 3,
+          problems: [
+            { id: 'dsa-61', title: 'House Robber I & II', diff: 'Medium', tag: 'Linear DP' },
+            { id: 'dsa-62', title: 'Decode Ways', diff: 'Medium', tag: 'String DP' },
+            { id: 'dsa-63', title: 'Coin Change', diff: 'Medium', tag: 'Unbounded Knapsack' },
+            { id: 'dsa-64', title: 'Maximum Product Subarray', diff: 'Medium', tag: 'Min/Max Tracking' },
+            { id: 'dsa-65', title: 'Word Break', diff: 'Medium', tag: 'Prefix DP' },
+            { id: 'dsa-66', title: 'Longest Increasing Subsequence', diff: 'Medium', tag: 'DP / Patience Sort' },
+            { id: 'dsa-67', title: 'Partition Equal Subset Sum', diff: 'Medium', tag: '0/1 Knapsack' }
+          ]
+        },
+        {
+          id: 'dp2d', name: '2D Dynamic Programming', target: 10, month: 4,
+          problems: [
+            { id: 'dsa-68', title: 'Unique Paths', diff: 'Medium', tag: 'Grid DP' },
+            { id: 'dsa-69', title: 'Longest Common Subsequence', diff: 'Medium', tag: 'String 2D DP' },
+            { id: 'dsa-70', title: 'Best Time to Buy/Sell Stock with Cooldown', diff: 'Medium', tag: 'State Machine DP' },
+            { id: 'dsa-71', title: 'Edit Distance', diff: 'Medium', tag: 'String Transform' },
+            { id: 'dsa-72', title: 'Burst Balloons', diff: 'Hard', tag: 'Interval DP' }
+          ]
+        },
+        {
+          id: 'greedy', name: 'Greedy & Intervals', target: 11, month: 4,
+          problems: [
+            { id: 'dsa-73', title: 'Maximum Subarray (Kadane)', diff: 'Medium', tag: 'Kadane' },
+            { id: 'dsa-74', title: 'Jump Game I & II', diff: 'Medium', tag: 'Greedy Reach' },
+            { id: 'dsa-75', title: 'Gas Station', diff: 'Medium', tag: 'Circular Greedy' },
+            { id: 'dsa-76', title: 'Merge Intervals', diff: 'Medium', tag: 'Sort + Merge' },
+            { id: 'dsa-77', title: 'Insert Interval', diff: 'Medium', tag: 'Intervals' },
+            { id: 'dsa-78', title: 'Meeting Rooms II', diff: 'Medium', tag: 'Sweep Line / Heap' }
+          ]
+        }
+      ];
+
+      const BACKEND_SD_SECTIONS = [
+        {
+          id: 'java', title: 'Core Java & Concurrency Internals', badge: 'Months 1–2',
+          items: [
+            { id: 'be-1', title: 'JVM Architecture, Heap/Metaspace, G1 & ZGC Garbage Collection', focus: 'High' },
+            { id: 'be-2', title: 'Java Memory Model (JMM), volatile, happens-before, visibility', focus: 'High' },
+            { id: 'be-3', title: 'HashMap, ConcurrentHashMap (Java 8+ CAS/bins), equals/hashCode contract', focus: 'High' },
+            { id: 'be-4', title: 'Threads, ExecutorService, ThreadPoolExecutor sizing & rejection policies', focus: 'High' },
+            { id: 'be-5', title: 'ReentrantLock, ReadWriteLock, Semaphore, CountDownLatch, Deadlock prevention', focus: 'High' },
+            { id: 'be-6', title: 'CompletableFuture async pipelines & Virtual Threads (Java 21 Project Loom)', focus: 'High' },
+            { id: 'be-7', title: 'Streams internals, Functional Interfaces, Optional best practices, Records & Sealed classes', focus: 'Medium' },
+            { id: 'be-8', title: 'Profiling & Debugging: Thread dumps, heap dumps, memory leaks', focus: 'Medium' }
+          ]
+        },
+        {
+          id: 'spring-pg', title: 'Spring Boot & PostgreSQL Deep Dive', badge: 'Months 1–3',
+          items: [
+            { id: 'sp-1', title: 'Spring IoC Container, Bean lifecycle, Proxies (JDK vs CGLIB), AOP pitfalls', focus: 'High' },
+            { id: 'sp-2', title: '@Transactional propagation, isolation levels, self-invocation trap, rollback rules', focus: 'High' },
+            { id: 'sp-3', title: 'JPA/Hibernate: N+1 query problem, FetchType, EntityGraph, Optimistic vs Pessimistic locking', focus: 'High' },
+            { id: 'sp-4', title: 'HikariCP connection pooling tuning, timeouts, graceful shutdown, Actuator metrics', focus: 'Medium' },
+            { id: 'sp-5', title: 'Spring Security 6: Filter chain, JWT stateless auth, OAuth2/RBAC, CORS/CSRF', focus: 'High' },
+            { id: 'sp-6', title: 'PostgreSQL Indexes: B-Tree, Composite (leftmost prefix), Partial, GIN, Covering (INCLUDE)', focus: 'High' },
+            { id: 'sp-7', title: 'PostgreSQL EXPLAIN ANALYZE: Seq Scan vs Index Scan vs Bitmap Scan, query tuning', focus: 'High' },
+            { id: 'sp-8', title: 'PostgreSQL MVCC, VACUUM/Autovacuum, Transaction Isolation (Read Committed vs Repeatable Read vs Serializable)', focus: 'High' },
+            { id: 'sp-9', title: 'PostgreSQL Locking (FOR UPDATE, SKIP LOCKED for job queues), Partitioning & pgvector basics', focus: 'Medium' }
+          ]
+        },
+        {
+          id: 'infra', title: 'Distributed Infra: Redis, Kafka & Cloud Basics', badge: 'Months 2–4',
+          items: [
+            { id: 'in-1', title: 'Redis data structures, TTL, Cache-Aside vs Write-Through, Cache Stampede/Penetration', focus: 'High' },
+            { id: 'in-2', title: 'Redis Rate Limiting (Token Bucket / Sliding Window) & Distributed Locks (Redlock caveats)', focus: 'High' },
+            { id: 'in-3', title: 'Kafka architecture: Topics, Partitions, Consumer Groups, Offsets, Ordering guarantees', focus: 'High' },
+            { id: 'in-4', title: 'Kafka Delivery Semantics (At-least-once + Idempotent consumers), Dead Letter Topics (DLQ)', focus: 'High' },
+            { id: 'in-5', title: 'Transactional Outbox Pattern & Saga Pattern (Orchestration vs Choreography)', focus: 'High' },
+            { id: 'in-6', title: 'Docker multi-stage builds, Docker Compose, Kubernetes pods/services/deployments basics', focus: 'Medium' },
+            { id: 'in-7', title: 'Observability: Structured logging, Prometheus/Grafana, OpenTelemetry tracing, Circuit Breakers (Resilience4j)', focus: 'Medium' }
+          ]
+        },
+        {
+          id: 'lld', title: 'Low-Level Design (LLD / Machine Coding)', badge: 'Months 3–4',
+          items: [
+            { id: 'lld-1', title: 'SOLID Principles & Core Design Patterns (Strategy, Factory, Observer, Builder, Decorator, Chain)', focus: 'High' },
+            { id: 'lld-2', title: 'Design a Multi-Level Parking Lot (concurrency-safe spot allocation & pricing strategies)', focus: 'High' },
+            { id: 'lld-3', title: 'Design a Thread-Safe Rate Limiter (Token Bucket + Sliding Window Log)', focus: 'High' },
+            { id: 'lld-4', title: 'Design Splitwise / Expense Sharing App (balance simplification & split strategies)', focus: 'High' },
+            { id: 'lld-5', title: 'Design BookMyShow / Ticket Booking System (seat locking, expiry & concurrent bookings)', focus: 'High' },
+            { id: 'lld-6', title: 'Design an In-Memory Cache (LRU/LFU with TTL & thread safety)', focus: 'High' },
+            { id: 'lld-7', title: 'Design a Job / Task Scheduler (priority queue, recurring jobs, worker threads)', focus: 'Medium' },
+            { id: 'lld-8', title: 'Design Ride Sharing / Cab Matching (Uber/Ola LLD with matching strategies)', focus: 'Medium' }
+          ]
+        },
+        {
+          id: 'hld', title: 'High-Level Design (HLD / System Architecture)', badge: 'Months 3–5',
+          items: [
+            { id: 'hld-1', title: 'HLD Building Blocks: Load Balancers, CDN, Consistent Hashing, Sharding, Replication, CAP/PACELC', focus: 'High' },
+            { id: 'hld-2', title: 'Design a URL Shortener (TinyURL) — Base62, KGS, read-heavy caching', focus: 'High' },
+            { id: 'hld-3', title: 'Design a Distributed Rate Limiter (API Gateway + Redis Lua scripts)', focus: 'High' },
+            { id: 'hld-4', title: 'Design a Notification System (Push/SMS/Email, priority queues, retries, rate limits)', focus: 'High' },
+            { id: 'hld-5', title: 'Design a Payment & Double-Entry Ledger System (Idempotency, reconciliation, exactly-once feel)', focus: 'High' },
+            { id: 'hld-6', title: 'Design a Real-Time Chat System (WhatsApp/Slack — WebSockets, presence, message sync)', focus: 'Medium' },
+            { id: 'hld-7', title: 'Design a News Feed / Social Timeline (Fan-out on write vs read, hybrid celebrity problem)', focus: 'Medium' },
+            { id: 'hld-8', title: 'Design a Distributed Job Scheduler / Webhook Delivery System (backoff, DLQ, observability)', focus: 'High' },
+            { id: 'hld-9', title: 'Design a Production LLM / RAG Platform at Scale (ingestion, hybrid search, semantic cache, evals)', focus: 'High' }
+          ]
+        }
+      ];
+
+      const AI_SKILLS = [
+        { id: 'ai-1', title: 'Python Backend Essentials: FastAPI, Pydantic v2, async/await, httpx, pytest' },
+        { id: 'ai-2', title: 'Spring AI (Java ecosystem): ChatClient, Structured Outputs, Advisors, VectorStore' },
+        { id: 'ai-3', title: 'Structured Outputs & JSON Schema validation (reliable LLM-to-API integration)' },
+        { id: 'ai-4', title: 'Embeddings, Smart Chunking strategies & PostgreSQL pgvector (HNSW/IVFFlat indexes)' },
+        { id: 'ai-5', title: 'Hybrid Search (BM25 Full-Text + Vector Cosine Similarity) + Reranking' },
+        { id: 'ai-6', title: 'Tool / Function Calling & Model Context Protocol (MCP) server/client basics' },
+        { id: 'ai-7', title: 'Agentic Workflows with state & bounded retries (LangGraph or clean native state machine)' },
+        { id: 'ai-8', title: 'LLM Evaluations (Golden datasets, faithfulness/relevance scoring, LLM-as-a-judge in CI)' },
+        { id: 'ai-9', title: 'Production Guardrails: Prompt injection defense, PII masking, input/output validation' },
+        { id: 'ai-10', title: 'Cost & Latency Engineering: Streaming SSE, semantic caching in Redis, model routing & observability (Langfuse)' }
+      ];
+
+      const PROJECTS = [
+        {
+          id: 'proj-1',
+          name: 'Project 1: Resilient Order & Payment Processing Platform',
+          subtitle: 'Core Java Backend Showcase (Months 2–4)',
+          stack: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Redis', 'Kafka', 'Docker', 'OpenTelemetry'],
+          why: 'Directly proves SDE-2 backend maturity to product companies & GCCs: concurrency, idempotency, transactional outbox, caching, and SQL optimization.',
+          milestones: [
+            { id: 'p1-1', title: 'Design normalized PostgreSQL schema (orders, ledger_entries, outbox_events) with Flyway migrations & composite indexes' },
+            { id: 'p1-2', title: 'Build idempotent Order & Payment REST APIs using Idempotency-Key + optimistic locking (@Version) to prevent double charges' },
+            { id: 'p1-3', title: 'Implement Redis-backed Token Bucket Rate Limiter (Spring filter/AOP + Lua script) & response caching' },
+            { id: 'p1-4', title: 'Implement Transactional Outbox Pattern publishing events to Kafka with reliable consumer group + Dead Letter Topic (DLQ)' },
+            { id: 'p1-5', title: 'Add Resilience4j circuit breaker + exponential backoff retries for simulated external payment gateway failures' },
+            { id: 'p1-6', title: 'Containerize full stack via Docker Compose + add Spring Actuator, Prometheus metrics & structured JSON logging' },
+            { id: 'p1-7', title: 'Run k6 / JMeter load test (measure p95/p99 latency, optimize slow SQL with EXPLAIN ANALYZE) and document before/after numbers' },
+            { id: 'p1-8', title: 'Write crisp GitHub README with HLD architecture diagram, tradeoffs, failure scenarios & local 1-command setup' }
+          ]
+        },
+        {
+          id: 'proj-2',
+          name: 'Project 2: Production Hybrid-RAG & Agentic Engineering Copilot',
+          subtitle: 'Applied AI Differentiator Project (Months 4–5)',
+          stack: ['Python (FastAPI) or Spring AI', 'PostgreSQL + pgvector', 'Redis', 'LLM APIs', 'Evals', 'Docker'],
+          why: 'Separates you from toy chatbot builders by proving production AI engineering: hybrid search, tool calling, semantic caching, guardrails, and measurable evals.',
+          milestones: [
+            { id: 'p2-1', title: 'Build async ingestion pipeline (PDF/Markdown/Code docs) with structure-aware chunking, metadata extraction & deduplication' },
+            { id: 'p2-2', title: 'Set up PostgreSQL pgvector (HNSW index) + Postgres tsvector full-text search with Reciprocal Rank Fusion (RRF) hybrid retrieval' },
+            { id: 'p2-3', title: 'Implement streaming SSE chat API with strict Pydantic/JSON structured citations & source grounding' },
+            { id: 'p2-4', title: 'Add Agentic Tool Calling (e.g., live SQL query runner / ticket lookup / calculator) with bounded steps & timeout guardrails' },
+            { id: 'p2-5', title: 'Build Redis semantic cache (skip redundant LLM calls for similar queries) + per-user token/cost budget tracking' },
+            { id: 'p2-6', title: 'Create automated Golden-Dataset Evaluation script (30–50 test queries measuring retrieval recall, citation accuracy & p95 latency)' },
+            { id: 'p2-7', title: 'Add tracing & observability (Langfuse or custom Postgres trace log) showing prompt version, tokens, latency & cost per request' },
+            { id: 'p2-8', title: 'Deploy live demo + write technical README comparing Naive RAG vs Hybrid RAG + Reranking eval scores' }
+          ]
+        }
+      ];
+
+      const SCHEDULE_WEEKS = [
+        // Month 1
+        { week: 1, month: 1, phase: 'Foundation', title: 'Arrays, Hashing & Core Java Internals',
+          dsa: 'Arrays & Hashing (10–12 problems)',
+          backend: 'JVM Memory, GC, HashMap vs ConcurrentHashMap internals',
+          project: 'Set up GitHub portfolio repo, Java 21 + Postgres + Docker local template' },
+        { week: 2, month: 1, phase: 'Foundation', title: 'Two Pointers, Sliding Window & Java Concurrency I',
+          dsa: 'Two Pointers + Sliding Window (12 problems)',
+          backend: 'Java Memory Model (volatile), Threads, ExecutorService & ThreadPoolExecutor',
+          project: 'Draft Project 1 HLD + ER diagram (Orders, Double-Entry Ledger, Outbox)' },
+        { week: 3, month: 1, phase: 'Foundation', title: 'Stack, Binary Search & Java Concurrency II',
+          dsa: 'Monotonic Stack + Binary Search on Answer (12 problems)',
+          backend: 'Locks (ReentrantLock, Semaphore), CompletableFuture, Java 21 Virtual Threads',
+          project: 'Build Project 1 Milestone 1: Spring Boot skeleton + Flyway + Postgres schema' },
+        { week: 4, month: 1, phase: 'Foundation', title: 'Linked Lists, LRU Cache & Spring Internals',
+          dsa: 'Linked List classics + LRU Cache + Month 1 timed revision',
+          backend: 'Spring IoC, AOP Proxies, @Transactional propagation & self-invocation pitfalls',
+          project: 'Build Project 1 Milestone 2: Idempotent REST APIs + Optimistic Locking' },
+        // Month 2
+        { week: 5, month: 2, phase: 'Backend Depth', title: 'Trees & PostgreSQL Indexing Deep Dive',
+          dsa: 'Binary Trees DFS/BFS + BST (10 problems)',
+          backend: 'PostgreSQL B-Tree, Composite, Partial, GIN indexes + EXPLAIN ANALYZE',
+          project: 'Benchmark slow queries in Project 1 & optimize with composite/covering indexes' },
+        { week: 6, month: 2, phase: 'Backend Depth', title: 'Hard Trees, Tries & PostgreSQL MVCC/Locks',
+          dsa: 'Tree DP (Max Path Sum, Serialize) + Tries (8 problems)',
+          backend: 'Postgres MVCC, Isolation Levels, FOR UPDATE SKIP LOCKED, JPA N+1 fixes',
+          project: 'Build Project 1 Milestone 3: Redis Token Bucket Rate Limiter (Lua script)' },
+        { week: 7, month: 2, phase: 'Backend Depth', title: 'Heaps, Priority Queues & Redis Patterns',
+          dsa: 'Heap / Two Heaps / K-way Merge (9 problems)',
+          backend: 'Redis caching patterns, stampede protection, HikariCP tuning, Spring Security JWT',
+          project: 'Add Redis caching + Spring Security JWT auth to Project 1' },
+        { week: 8, month: 2, phase: 'Backend Depth', title: 'Backtracking & Kafka Architecture',
+          dsa: 'Backtracking (Subsets, Permutations, Word Search, N-Queens)',
+          backend: 'Kafka topics, partitions, consumer groups, offsets, ordering & DLQ',
+          project: 'Build Project 1 Milestone 4: Transactional Outbox + Kafka producer/consumer' },
+        // Month 3
+        { week: 9, month: 3, phase: 'Scale & Design', title: 'Graphs I (BFS/DFS/Topo) & LLD Foundations',
+          dsa: 'Grid BFS/DFS, Multi-source BFS, Topological Sort (10 problems)',
+          backend: 'SOLID + Design Patterns + LLD #1 (Parking Lot) & LLD #2 (Rate Limiter)',
+          project: 'Build Project 1 Milestone 5: Resilience4j circuit breaker + DLQ retry handler' },
+        { week: 10, month: 3, phase: 'Scale & Design', title: 'Graphs II (DSU/Dijkstra) & Machine Coding',
+          dsa: 'Union-Find, Dijkstra, Bellman-Ford, Word Ladder (8 problems)',
+          backend: 'LLD #3 (Splitwise) & LLD #4 (BookMyShow seat locking) — timed 90m coding',
+          project: 'Build Project 1 Milestone 6: Docker Compose + Prometheus/Actuator observability' },
+        { week: 11, month: 3, phase: 'Scale & Design', title: '1D Dynamic Programming & HLD Foundations',
+          dsa: '1D DP (Robber, Coin Change, Word Break, LIS, Partition Subset)',
+          backend: 'HLD Building Blocks (LB, Consistent Hashing, Sharding, CAP) + URL Shortener & Rate Limiter HLD',
+          project: 'Build Project 1 Milestone 7: k6 load test + before/after latency & SQL tuning report' },
+        { week: 12, month: 3, phase: 'Scale & Design', title: 'DP Revision, LLD/HLD & Ship Project 1',
+          dsa: 'Timed mixed mock set (Month 1–3 weak problems revision)',
+          backend: 'LLD #5 (LRU/LFU Cache) + HLD (Notification System & Payment Ledger)',
+          project: 'Ship Project 1 Milestone 8: Architecture diagrams, crisp README & short demo video' },
+        // Month 4
+        { week: 13, month: 4, phase: 'Applied AI + HLD', title: '2D DP, HLD & Python FastAPI / Spring AI Kickoff',
+          dsa: '2D DP (LCS, Edit Distance, Unique Paths, Stock Cooldown)',
+          backend: 'HLD (Chat System & Distributed Job Scheduler) + FastAPI/Pydantic async refresher',
+          project: 'Start Project 2: Repo setup, Postgres pgvector Docker image & doc chunking pipeline' },
+        { week: 14, month: 4, phase: 'Applied AI + HLD', title: 'Greedy, Intervals & Hybrid RAG (pgvector)',
+          dsa: 'Greedy + Intervals (Merge Intervals, Meeting Rooms II, Gas Station)',
+          backend: 'Embeddings, HNSW indexes in pgvector, BM25 + Vector RRF Hybrid Search',
+          project: 'Build Project 2 Milestones 1–2: Ingestion + Postgres pgvector hybrid retrieval' },
+        { week: 15, month: 4, phase: 'Applied AI + HLD', title: 'Company-Tagged DSA & Structured Tool Calling',
+          dsa: '10 mixed medium/hard problems under 35-min timer (Trees/Graphs/DP)',
+          backend: 'Structured JSON outputs, Function/Tool calling, MCP basics, Spring AI comparison',
+          project: 'Build Project 2 Milestones 3–4: Streaming SSE citations + bounded Agent tool calling' },
+        { week: 16, month: 4, phase: 'Applied AI + HLD', title: 'AI System Design, Guardrails & Caching',
+          dsa: '10 mixed medium/hard problems + LLD #6 (Task Scheduler / Uber LLD)',
+          backend: 'HLD: Production RAG & LLM Gateway at Scale; Prompt injection guardrails',
+          project: 'Build Project 2 Milestone 5: Redis semantic cache + per-user token/cost limits' },
+        // Month 5
+        { week: 17, month: 5, phase: 'Ship AI & Launch', title: 'LLM Evals, Observability & Resume Rewrite',
+          dsa: '10 timed problems (focus on speed + clean Java code without IDE autocomplete)',
+          backend: 'LLM Evaluation pipelines (Golden dataset, faithfulness, latency/cost tradeoffs)',
+          project: 'Build Project 2 Milestones 6–7: Automated 40-query Eval suite + Langfuse/trace logging' },
+        { week: 18, month: 5, phase: 'Ship AI & Launch', title: 'Ship Project 2 & Start GCC Application Wave',
+          dsa: '10 timed problems + review Top 50 Blind/NeetCode patterns',
+          backend: 'Finalize STAR behavioral stories + Java/Spring rapid-fire revision sheet',
+          project: 'Ship Project 2 Milestone 8: Deploy live demo + publish eval benchmark README. Apply to GCCs!' },
+        { week: 19, month: 5, phase: 'Interviewing', title: 'Mock Interviews + GCC & MNC Outreach',
+          dsa: '2 full timed 45-min DSA mocks + 8 targeted problems',
+          backend: '1 LLD mock + 1 HLD mock (record yourself explaining tradeoffs aloud)',
+          project: 'Send 15–20 referral requests/week (JPMorgan, Walmart, Visa, Salesforce, Target, etc.)' },
+        { week: 20, month: 5, phase: 'Interviewing', title: 'Active GCC Interviews & Gap Closure',
+          dsa: 'Daily 1–2 medium/hard problems + log every interview mistake',
+          backend: 'Deep-dive review on any weak area surfaced in mocks or real interviews',
+          project: 'Keep LinkedIn/Naukri/Instahyre updated daily; track all rounds in Switch tab' },
+        // Month 6
+        { week: 21, month: 6, phase: 'Offers & Switch', title: 'Convert First Offer (Unlock Notice Period)',
+          dsa: 'Company-specific tagged questions for active interview loops',
+          backend: 'HLD + Project deep-dive rehearsal (defend every DB, Kafka, Redis & AI design choice)',
+          project: 'Target securing Offer #1 (GCC/MNC accepting 90 days) to safely put down papers' },
+        { week: 22, month: 6, phase: 'Offers & Switch', title: 'Resignation / Product Company & Startup Wave',
+          dsa: 'High-frequency SDE-2 patterns (Graphs, DP, Sliding Window, Design)',
+          backend: 'Machine Coding + HLD + Applied AI Architecture rounds for product startups',
+          project: 'Update Naukri/Instahyre status to "Serving Notice Period" — inbound calls spike sharply' },
+        { week: 23, month: 6, phase: 'Offers & Switch', title: 'Competing Loops & Bar-Raiser Rounds',
+          dsa: 'Light daily warmup (1 problem/day) to stay sharp without burnout',
+          backend: 'Hiring Manager / Bar Raiser prep: ownership, conflict, architecture impact stories',
+          project: 'Line up 2–3 final loops simultaneously for negotiation leverage' },
+        { week: 24, month: 6, phase: 'Offers & Switch', title: 'Offer Negotiation & Smooth Transition',
+          dsa: 'Final interviews only',
+          backend: 'Compare base vs ESOPs/bonus, team engineering culture, AI/backend roadmap',
+          project: 'Negotiate competing offers professionally, lock final offer & plan TCS KT/exit' }
+      ];
+
+      const SWITCH_CHECKLIST = [
+        { id: 'sw-1', phase: 'Month 4', title: 'Rewrite 1-page ATS resume (quantify TCS impact: latency, throughput, APIs owned, bugs reduced — zero generic ticket wording)' },
+        { id: 'sw-2', phase: 'Month 4', title: 'Polish GitHub profile: pin Project 1 (Java/Kafka/Redis) & Project 2 (Hybrid RAG + Evals) with architecture diagrams' },
+        { id: 'sw-3', phase: 'Month 4.5', title: 'Optimize LinkedIn, Naukri, Instahyre & Wellfound headlines ("Backend Engineer | Java, Spring Boot, PostgreSQL, Kafka, Applied AI")' },
+        { id: 'sw-4', phase: 'Month 4.5', title: 'Prepare 8 STAR behavioral stories (toughest bug, schema optimization, disagreement, tight deadline, ownership)' },
+        { id: 'sw-5', phase: 'Month 5', title: 'Complete at least 4 mock interviews (2 DSA + 1 LLD + 1 HLD) before top dream-company loops' },
+        { id: 'sw-6', phase: 'Month 5', title: 'Wave 1 Applications: Target GCCs & MNCs open to 90-day notice period via employee referrals (15–20/week)' },
+        { id: 'sw-7', phase: 'Month 5.5', title: 'Check TCS buyout/early-release feasibility quietly with trusted seniors/HR policy before quoting join date' },
+        { id: 'sw-8', phase: 'Month 5.5', title: 'Secure Offer #1 to de-risk resignation and trigger the 90-day countdown' },
+        { id: 'sw-9', phase: 'Month 6', title: 'Wave 2 Applications (once serving notice): Target top product companies, fintechs & AI startups via Instahyre/referrals' },
+        { id: 'sw-10', phase: 'Month 6', title: 'Negotiate using competing offers & market bands (compare fixed base, joining bonus, variable & equity liquidity)' }
+      ];
+
+      const DAILY_ROUTINE = {
+        weekday: [
+          { slot: 'Morning (6:45 – 8:00 AM)', duration: '75 min', task: '1–2 DSA Problems (fresh brain) — 35m solve + 20m optimal review + 20m spaced repetition note' },
+          { slot: 'TCS Workday (9:30 AM – 6:30 PM)', duration: 'Work', task: 'Deliver solidly at work; look for any SQL tuning, Spring refactor, or internal LLM automation wins for your resume' },
+          { slot: 'Evening (8:30 – 9:45 PM)', duration: '75 min', task: 'Mon/Wed/Fri: Java, Postgres, LLD/HLD study · Tue/Thu: Hands-on Project coding (commit every session)' }
+        ],
+        weekend: [
+          { slot: 'Saturday Morning (9:00 – 11:30 AM)', duration: '2.5 hrs', task: 'Timed DSA Contest / 3–4 medium-hard problems + revise week’s mistakes' },
+          { slot: 'Saturday Afternoon (3:00 – 5:30 PM)', duration: '2.5 hrs', task: 'Deep Project Build Sprint (Kafka/Redis/pgvector/Evals — ship a complete feature)' },
+          { slot: 'Sunday Morning (9:30 – 12:00 PM)', duration: '2.5 hrs', task: '1 Full LLD Machine Coding or HLD Architecture write-up + Applied AI concept lab' },
+          { slot: 'Sunday Evening (5:00 – 5:30 PM)', duration: '30 min', task: 'Weekly review: update this tracker, plan next week’s 5 sessions, rest guilt-free!' }
+        ]
+      };
+
+      // ---------- STATE MANAGEMENT ----------
+
+      function defaultState() {
+        return {
+          startDate: '2026-12-28',
+          activeTab: 'overview',
+          dsaStatus: {},       // id -> 'todo' | 'solved' | 'revised'
+          dsaNotes: {},        // id -> string
+          customDsa: [],       // { id, patternId, title, diff, tag }
+          sdStatus: {},        // id -> 'todo' | 'learning' | 'ready'
+          sdNotes: {},         // id -> string
+          aiDone: {},          // id -> boolean
+          projDone: {},        // id -> boolean
+          weekDone: {},        // weekNum -> boolean
+          switchDone: {},      // id -> boolean
+          dailyChecks: {},     // 'YYYY-MM-DD' -> boolean
+          applications: [
+            { id: 'app-sample-1', company: 'Example: Walmart Global Tech', role: 'SDE-2 (Java Backend)', bucket: 'GCC', referral: 'Yes', stage: 'Wishlist', ctc: '22–28 LPA', notes: 'Accepts 90-day notice; strong Java + DSA + LLD' },
+            { id: 'app-sample-2', company: 'Example: Razorpay / PhonePe', role: 'Backend Engineer', bucket: 'Product', referral: 'No', stage: 'Wishlist', ctc: '25–35 LPA', notes: 'Apply in Wave 2 during last 45 days of notice' }
+          ],
+          filters: {
+            dsaPattern: 'all',
+            dsaDiff: 'all',
+            dsaStatus: 'all',
+            dsaSearch: '',
+            schedMonth: 'all'
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const def = defaultState();
+          return {
+            ...def,
+            ...parsed,
+            filters: { ...def.filters, ...(parsed.filters || {}) }
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Fallback silently to in-memory state if storage is blocked
+        }
+      }
+
+      // ---------- HELPERS ----------
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function getAllDsaProblems() {
+        const list = [];
+        DSA_PATTERNS.forEach(p => {
+          p.problems.forEach(pr => list.push({ ...pr, patternId: p.id, patternName: p.name }));
+        });
+        (state.customDsa || []).forEach(pr => {
+          const pat = DSA_PATTERNS.find(p => p.id === pr.patternId);
+          list.push({ ...pr, patternName: pat ? pat.name : 'Custom' });
+        });
+        return list;
+      }
+
+      function getAllSdItems() {
+        const list = [];
+        BACKEND_SD_SECTIONS.forEach(s => s.items.forEach(it => list.push({ ...it, sectionId: s.id })));
+        return list;
+      }
+
+      function getAllProjectMilestones() {
+        const list = [];
+        PROJECTS.forEach(p => p.milestones.forEach(m => list.push({ ...m, projectId: p.id })));
+        return list;
+      }
+
+      function computeStats() {
+        const dsaAll = getAllDsaProblems();
+        const dsaSolved = dsaAll.filter(p => state.dsaStatus[p.id] === 'solved' || state.dsaStatus[p.id] === 'revised').length;
+        const dsaRevised = dsaAll.filter(p => state.dsaStatus[p.id] === 'revised').length;
+
+        const sdAll = getAllSdItems();
+        const sdReady = sdAll.filter(i => state.sdStatus[i.id] === 'ready').length;
+        const sdLearning = sdAll.filter(i => state.sdStatus[i.id] === 'learning').length;
+
+        const aiDoneCount = AI_SKILLS.filter(a => state.aiDone[a.id]).length;
+        const projAll = getAllProjectMilestones();
+        const projDoneCount = projAll.filter(m => state.projDone[m.id]).length;
+
+        const weeksDone = SCHEDULE_WEEKS.filter(w => state.weekDone[w.week]).length;
+        const switchDoneCount = SWITCH_CHECKLIST.filter(s => state.switchDone[s.id]).length;
+
+        const totalUnits = dsaAll.length + sdAll.length + AI_SKILLS.length + projAll.length + SWITCH_CHECKLIST.length;
+        const doneUnits = dsaSolved + sdReady + (sdLearning * 0.4) + aiDoneCount + projDoneCount + switchDoneCount;
+        const overallPct = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+
+        return {
+          overallPct,
+          dsaTotal: dsaAll.length, dsaSolved, dsaRevised,
+          dsaPct: dsaAll.length ? Math.round((dsaSolved / dsaAll.length) * 100) : 0,
+          sdTotal: sdAll.length, sdReady, sdLearning,
+          sdPct: sdAll.length ? Math.round(((sdReady + sdLearning * 0.4) / sdAll.length) * 100) : 0,
+          aiTotal: AI_SKILLS.length, aiDoneCount,
+          projTotal: projAll.length, projDoneCount,
+          aiProjPct: Math.round(((aiDoneCount + projDoneCount) / (AI_SKILLS.length + projAll.length)) * 100),
+          weeksDone,
+          switchTotal: SWITCH_CHECKLIST.length, switchDoneCount
+        };
+      }
+
+      function formatWeekDates(weekNum) {
+        const base = new Date((state.startDate || '2026-12-28') + 'T00:00:00');
+        if (isNaN(base.getTime())) return 'Week ' + weekNum;
+        const start = new Date(base);
+        start.setDate(base.getDate() + (weekNum - 1) * 7);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        const fmt = (d) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        return `${fmt(start)} – ${fmt(end)}`;
+      }
+
+      function getCurrentWeekNumber() {
+        const base = new Date((state.startDate || '2026-12-28') + 'T00:00:00');
+        const today = new Date();
+        const diffDays = Math.floor((today - base) / (1000 * 60 * 60 * 24));
+        if (diffDays < 0) return 1;
+        const w = Math.floor(diffDays / 7) + 1;
+        return Math.min(24, Math.max(1, w));
+      }
+
+      function getLast7Days() {
+        const arr = [];
+        const today = new Date();
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(today);
+          d.setDate(today.getDate() - i);
+          const iso = d.toISOString().slice(0, 10);
+          const label = d.toLocaleDateString('en-US', { weekday: 'short' });
+          arr.push({ iso, label, dayNum: d.getDate() });
+        }
+        return arr;
+      }
+
+      function diffBadgeClass(diff) {
+        if (diff === 'Easy') return 'badge-success';
+        if (diff === 'Hard') return 'badge-error';
+        return 'badge-warning';
+      }
+
+      // ---------- RENDERING ----------
+
+      const TABS = [
+        { id: 'overview', label: 'Overview & Routine' },
+        { id: 'schedule', label: '6-Month Schedule (24W)' },
+        { id: 'dsa', label: 'DSA Tracker' },
+        { id: 'system', label: 'Java & System Design' },
+        { id: 'projects', label: 'Projects & Applied AI' },
+        { id: 'switch', label: 'TCS Switch & Apps' }
+      ];
+
+      function renderKpis(stats) {
+        const cards = [
+          {
+            label: 'Overall Readiness',
+            value: stats.overallPct + '%',
+            sub: `${stats.weeksDone} / 24 weeks completed`,
+            pct: stats.overallPct,
+            color: 'var(--primary)'
+          },
+          {
+            label: 'DSA Curated Sheet',
+            value: `${stats.dsaSolved} / ${stats.dsaTotal}`,
+            sub: `${stats.dsaRevised} revised (aim for 150+)`,
+            pct: stats.dsaPct,
+            color: 'var(--chart-1)'
+          },
+          {
+            label: 'Java & System Design',
+            value: `${stats.sdReady} / ${stats.sdTotal}`,
+            sub: `${stats.sdLearning} in progress`,
+            pct: stats.sdPct,
+            color: 'var(--chart-2)'
+          },
+          {
+            label: 'Projects & Applied AI',
+            value: `${stats.projDoneCount + stats.aiDoneCount} / ${stats.projTotal + stats.aiTotal}`,
+            sub: `${stats.projDoneCount}/${stats.projTotal} project milestones`,
+            pct: stats.aiProjPct,
+            color: 'var(--chart-3)'
+          }
+        ];
+
+        document.getElementById('kpi-strip').innerHTML = cards.map(c => `
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-[var(--muted-foreground)] truncate">${c.label}</span>
+              <span class="text-sm font-semibold font-mono tabular-nums text-[var(--foreground)]">${c.value}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full progress-track mt-2 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${c.pct}%; background:${c.color};"></div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1.5 truncate">${c.sub}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderTabs() {
+        document.getElementById('tab-bar').innerHTML = TABS.map(t => {
+          const active = state.activeTab === t.id;
+          return `
+            <button type="button" data-tab="${t.id}"
+              class="whitespace-nowrap text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border transition-colors ${active ? 'tab-active' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:opacity-85'}">
+              ${t.label}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderOverview(stats) {
+        const curWeekNum = getCurrentWeekNumber();
+        const curWeek = SCHEDULE_WEEKS.find(w => w.week === curWeekNum) || SCHEDULE_WEEKS[0];
+        const days = getLast7Days();
+        const checked7 = days.filter(d => state.dailyChecks[d.iso]).length;
+
+        const breakdown = [
+          { name: 'DSA Patterns', pct: stats.dsaPct, detail: `${stats.dsaSolved}/${stats.dsaTotal} solved`, color: 'var(--chart-1)' },
+          { name: 'Java, Spring, Postgres & Infra', pct: (() => {
+            const items = BACKEND_SD_SECTIONS.slice(0, 3).flatMap(s => s.items);
+            const done = items.filter(i => state.sdStatus[i.id] === 'ready').length;
+            return Math.round((done / items.length) * 100);
+          })(), detail: 'Core backend stack', color: 'var(--chart-2)' },
+          { name: 'LLD & HLD System Design', pct: (() => {
+            const items = BACKEND_SD_SECTIONS.slice(3).flatMap(s => s.items);
+            const done = items.filter(i => state.sdStatus[i.id] === 'ready').length;
+            return Math.round((done / items.length) * 100);
+          })(), detail: 'Machine coding + architecture', color: 'var(--chart-4)' },
+          { name: 'Applied AI & 2 Portfolio Projects', pct: stats.aiProjPct, detail: `${stats.projDoneCount}/${stats.projTotal} milestones · ${stats.aiDoneCount}/${stats.aiTotal} AI skills`, color: 'var(--chart-3)' },
+          { name: 'TCS Switch Readiness', pct: Math.round((stats.switchDoneCount / stats.switchTotal) * 100), detail: `${stats.switchDoneCount}/${stats.switchTotal} actions`, color: 'var(--chart-5)' }
+        ];
+
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Left 2 cols -->
+            <div class="lg:col-span-2 space-y-4 min-w-0">
+              <!-- Active Week Focus -->
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs px-2 py-0.5 rounded-full badge-primary font-medium">Current Focus · Week ${curWeek.week} of 24</span>
+                    <h2 class="text-base font-semibold mt-1.5">${escapeHtml(curWeek.title)}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${formatWeekDates(curWeek.week)} · Month ${curWeek.month} (${curWeek.phase})</p>
+                  </div>
+                  <label class="flex items-center gap-2 text-xs font-medium cursor-pointer bg-[var(--content)] border border-[var(--border)] px-3 py-1.5 rounded-lg">
+                    <input type="checkbox" data-toggle-week="${curWeek.week}" ${state.weekDone[curWeek.week] ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4" />
+                    <span>Mark Week Done</span>
+                  </label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+                    <div class="text-xs font-semibold text-[var(--primary)]">DSA Focus</div>
+                    <p class="text-xs text-[var(--foreground)] mt-1 leading-relaxed">${escapeHtml(curWeek.dsa)}</p>
+                  </div>
+                  <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+                    <div class="text-xs font-semibold text-[var(--chart-2)]">Backend / System Design</div>
+                    <p class="text-xs text-[var(--foreground)] mt-1 leading-relaxed">${escapeHtml(curWeek.backend)}</p>
+                  </div>
+                  <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+                    <div class="text-xs font-semibold text-[var(--chart-3)]">Project / Career Action</div>
+                    <p class="text-xs text-[var(--foreground)] mt-1 leading-relaxed">${escapeHtml(curWeek.project)}</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Daily Routine -->
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-base font-semibold">Sustainable Daily Schedule (Alongside TCS)</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">~2.5 hrs on weekdays + ~4 hrs/day on weekends = 18–20 hrs/week without burnout</p>
+                  </div>
+                  <span class="text-xs px-2.5 py-1 rounded-full badge-success font-medium">~450+ hrs over 6 months</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+                    <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Monday – Friday (2.5 hrs/day)</div>
+                    ${DAILY_ROUTINE.weekday.map(r => `
+                      <div class="border-t border-[var(--card-border)] pt-2 first:border-t-0 first:pt-0">
+                        <div class="flex items-center justify-between gap-2 text-xs font-medium">
+                          <span>${r.slot}</span>
+                          <span class="text-[var(--muted-foreground)] font-mono">${r.duration}</span>
+                        </div>
+                        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${r.task}</p>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+                    <div class="text-xs font-semibold uppercase tracking-wide text-[var(--chart-3)]">Saturday – Sunday (8 hrs total)</div>
+                    ${DAILY_ROUTINE.weekend.map(r => `
+                      <div class="border-t border-[var(--card-border)] pt-2 first:border-t-0 first:pt-0">
+                        <div class="flex items-center justify-between gap-2 text-xs font-medium">
+                          <span>${r.slot}</span>
+                          <span class="text-[var(--muted-foreground)] font-mono">${r.duration}</span>
+                        </div>
+                        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${r.task}</p>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right col -->
+            <div class="space-y-4 min-w-0">
+              <!-- Daily Study Consistency -->
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm font-semibold">Last 7 Days Study Log</h2>
+                  <span class="text-xs font-mono badge-primary px-2 py-0.5 rounded-full">${checked7}/7 days</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">Tap a day after finishing your daily session (even 45 min counts — never miss two days in a row).</p>
+                <div class="grid grid-cols-7 gap-1.5 pt-1">
+                  ${days.map(d => {
+                    const done = !!state.dailyChecks[d.iso];
+                    return `
+                      <button type="button" data-toggle-day="${d.iso}"
+                        class="flex flex-col items-center justify-center py-2 px-1 rounded-lg border text-xs transition-colors ${done ? 'badge-success font-semibold' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+                        <span>${d.label}</span>
+                        <span class="mt-0.5 font-mono">${done ? '✓' : d.dayNum}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+
+              <!-- Track Breakdown -->
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+                <h2 class="text-sm font-semibold">Track Progress Breakdown</h2>
+                <div class="space-y-3">
+                  ${breakdown.map(b => `
+                    <div>
+                      <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-medium text-[var(--foreground)]">${b.name}</span>
+                        <span class="font-mono text-[var(--muted-foreground)]">${b.pct}%</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full progress-track overflow-hidden">
+                        <div class="h-full rounded-full" style="width:${b.pct}%; background:${b.color};"></div>
+                      </div>
+                      <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${b.detail}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+
+              <!-- Golden Rules -->
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2">
+                <h2 class="text-sm font-semibold">Non-Negotiable Rules</h2>
+                <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+                  <li><strong class="text-[var(--foreground)]">Spaced repetition beats volume:</strong> Re-solving 150 patterns twice beats rushing 400 once.</li>
+                  <li><strong class="text-[var(--foreground)]">Code in Java without AI autocomplete</strong> during timed DSA &amp; LLD sessions.</li>
+                  <li><strong class="text-[var(--foreground)]">Ship real numbers:</strong> Add p95 latency, SQL speedup, and RAG eval metrics to your resume.</li>
+                  <li><strong class="text-[var(--foreground)]">Start applying at Month 4.5:</strong> Don’t wait to feel "100% ready" — interviews calibrate your prep.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSchedule() {
+        const selectedMonth = state.filters.schedMonth || 'all';
+        const filtered = selectedMonth === 'all'
+          ? SCHEDULE_WEEKS
+          : SCHEDULE_WEEKS.filter(w => String(w.month) === String(selectedMonth));
+
+        const monthPills = ['all', '1', '2', '3', '4', '5', '6'];
+
+        return `
+          <div class="space-y-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-semibold">24-Week Execution Roadmap</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Dates auto-calculate from your Start Date in the header. Check off each week as you complete it.</p>
+              </div>
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                ${monthPills.map(m => {
+                  const active = String(selectedMonth) === m;
+                  return `
+                    <button type="button" data-sched-month="${m}"
+                      class="text-xs px-3 py-1.5 rounded-lg border whitespace-nowrap ${active ? 'tab-active' : 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]'}">
+                      ${m === 'all' ? 'All 6 Months' : 'Month ' + m}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${filtered.map(w => {
+                const done = !!state.weekDone[w.week];
+                return `
+                  <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 ${done ? 'opacity-80' : ''}">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded badge-primary">W${w.week}</span>
+                          <span class="text-xs px-2 py-0.5 rounded badge-muted">Month ${w.month} · ${w.phase}</span>
+                          <span class="text-xs text-[var(--muted-foreground)]">${formatWeekDates(w.week)}</span>
+                        </div>
+                        <h3 class="text-sm font-semibold mt-1.5 ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(w.title)}</h3>
+                      </div>
+                      <input type="checkbox" data-toggle-week="${w.week}" ${done ? 'checked' : ''} aria-label="Mark week ${w.week} done" class="accent-[var(--primary)] w-4 h-4 mt-1 shrink-0 cursor-pointer" />
+                    </div>
+                    <div class="space-y-1.5 text-xs border-t border-[var(--card-border)] pt-2.5">
+                      <div><span class="font-semibold text-[var(--primary)]">DSA:</span> <span class="text-[var(--foreground)]">${escapeHtml(w.dsa)}</span></div>
+                      <div><span class="font-semibold text-[var(--chart-2)]">Backend / SD:</span> <span class="text-[var(--foreground)]">${escapeHtml(w.backend)}</span></div>
+                      <div><span class="font-semibold text-[var(--chart-3)]">Project / Career:</span> <span class="text-[var(--foreground)]">${escapeHtml(w.project)}</span></div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDsa() {
+        const all = getAllDsaProblems();
+        const f = state.filters;
+        const search = (f.dsaSearch || '').toLowerCase().trim();
+
+        const filtered = all.filter(p => {
+          const st = state.dsaStatus[p.id] || 'todo';
+          if (f.dsaPattern !== 'all' && p.patternId !== f.dsaPattern) return false;
+          if (f.dsaDiff !== 'all' && p.diff !== f.dsaDiff) return false;
+          if (f.dsaStatus !== 'all' && st !== f.dsaStatus) return false;
+          if (search && !p.title.toLowerCase().includes(search) && !p.tag.toLowerCase().includes(search) && !p.patternName.toLowerCase().includes(search)) return false;
+          return true;
+        });
+
+        const patternCards = DSA_PATTERNS.map(pat => {
+          const pList = all.filter(x => x.patternId === pat.id);
+          const solved = pList.filter(x => state.dsaStatus[x.id] === 'solved' || state.dsaStatus[x.id] === 'revised').length;
+          const pct = pList.length ? Math.round((solved / pList.length) * 100) : 0;
+          const selected = f.dsaPattern === pat.id;
+          return `
+            <button type="button" data-dsa-pattern-pick="${pat.id}"
+              class="text-left p-2.5 rounded-lg border transition-colors ${selected ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-[var(--border)] bg-[var(--card)] hover:opacity-90'}">
+              <div class="flex items-center justify-between gap-1 text-xs">
+                <span class="font-medium truncate">${escapeHtml(pat.name)}</span>
+                <span class="font-mono text-[var(--muted-foreground)] shrink-0">${solved}/${pList.length}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full progress-track mt-1.5 overflow-hidden">
+                <div class="h-full rounded-full" style="width:${pct}%; background:var(--chart-1);"></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-4">
+            <!-- Pattern Matrix -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold">DSA Pattern Mastery (${all.length} Curated Core Problems)</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Click any status badge to cycle: <span class="font-medium text-[var(--foreground)]">Todo → Solved → Revised</span>. Add extra LeetCode/Striver problems below to reach 150–200.</p>
+                </div>
+                ${f.dsaPattern !== 'all' ? `<button type="button" data-dsa-pattern-pick="all" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)]">Show All Patterns</button>` : ''}
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                ${patternCards}
+              </div>
+            </section>
+
+            <!-- Filters & Add Custom -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                <input id="dsa-search-input" type="text" value="${escapeHtml(f.dsaSearch || '')}" placeholder="Search problem or tag..."
+                  class="text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none" />
+                <select id="dsa-diff-filter" class="text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="all" ${f.dsaDiff === 'all' ? 'selected' : ''}>All Difficulties</option>
+                  <option value="Easy" ${f.dsaDiff === 'Easy' ? 'selected' : ''}>Easy</option>
+                  <option value="Medium" ${f.dsaDiff === 'Medium' ? 'selected' : ''}>Medium</option>
+                  <option value="Hard" ${f.dsaDiff === 'Hard' ? 'selected' : ''}>Hard</option>
+                </select>
+                <select id="dsa-status-filter" class="text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="all" ${f.dsaStatus === 'all' ? 'selected' : ''}>All Statuses</option>
+                  <option value="todo" ${f.dsaStatus === 'todo' ? 'selected' : ''}>Todo</option>
+                  <option value="solved" ${f.dsaStatus === 'solved' ? 'selected' : ''}>Solved</option>
+                  <option value="revised" ${f.dsaStatus === 'revised' ? 'selected' : ''}>Revised (Mastered)</option>
+                </select>
+                <button id="toggle-add-dsa-btn" type="button" class="text-xs font-medium px-3 py-2 rounded-lg tab-active">
+                  + Add Custom Problem
+                </button>
+              </div>
+
+              <!-- Add Custom Problem Form -->
+              <form id="add-dsa-form" class="hidden grid grid-cols-1 sm:grid-cols-5 gap-2 pt-2 border-t border-[var(--card-border)]">
+                <input name="title" required placeholder="Problem title (e.g., Pacific Atlantic Water Flow)" class="sm:col-span-2 text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+                <select name="patternId" class="text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  ${DSA_PATTERNS.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}
+                </select>
+                <select name="diff" class="text-xs px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+                <button type="submit" class="text-xs font-medium px-3 py-2 rounded-lg badge-success">Save Problem</button>
+              </form>
+
+              <!-- Problem List -->
+              <div class="divide-y divide-[var(--card-border)]">
+                ${filtered.length === 0 ? `<div class="py-8 text-center text-xs text-[var(--muted-foreground)]">No problems match your filters.</div>` : filtered.map(p => {
+                  const st = state.dsaStatus[p.id] || 'todo';
+                  const stBadge = st === 'revised' ? 'badge-success' : st === 'solved' ? 'badge-primary' : 'badge-muted';
+                  const stLabel = st === 'revised' ? '✓ Revised' : st === 'solved' ? 'Solved' : 'Todo';
+                  const note = state.dsaNotes[p.id] || '';
+                  return `
+                    <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <button type="button" data-cycle-dsa="${p.id}" class="text-xs px-2.5 py-0.5 rounded-full font-medium shrink-0 cursor-pointer ${stBadge}">
+                            ${stLabel}
+                          </button>
+                          <span class="text-sm font-medium ${st === 'revised' ? 'text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(p.title)}</span>
+                          <span class="text-xs px-2 py-0.5 rounded-full ${diffBadgeClass(p.diff)}">${p.diff}</span>
+                        </div>
+                        <div class="text-xs text-[var(--muted-foreground)] mt-1 flex flex-wrap items-center gap-2">
+                          <span>${escapeHtml(p.patternName)}</span>
+                          <span>·</span>
+                          <span class="font-mono">${escapeHtml(p.tag)}</span>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-2 sm:w-64 shrink-0">
+                        <input type="text" data-dsa-note="${p.id}" value="${escapeHtml(note)}" placeholder="Key trick / complexity note..."
+                          class="w-full text-xs px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderSystemDesign() {
+        return `
+          <div class="space-y-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+              <h2 class="text-base font-semibold">Java, Spring Boot, PostgreSQL &amp; System Design Checklist</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                Click any item status to cycle: <strong class="text-[var(--foreground)]">Todo → Learning → Interview Ready</strong>. Add personal revision notes inline.
+              </p>
+            </div>
+
+            ${BACKEND_SD_SECTIONS.map(sec => {
+              const readyCount = sec.items.filter(i => state.sdStatus[i.id] === 'ready').length;
+              const pct = Math.round((readyCount / sec.items.length) * 100);
+              return `
+                <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-sm sm:text-base font-semibold">${escapeHtml(sec.title)}</h3>
+                      <span class="text-xs px-2 py-0.5 rounded-full badge-muted">${sec.badge}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="font-mono text-[var(--muted-foreground)]">${readyCount}/${sec.items.length} ready</span>
+                      <div class="w-20 h-1.5 rounded-full progress-track overflow-hidden">
+                        <div class="h-full rounded-full" style="width:${pct}%; background:var(--chart-2);"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="divide-y divide-[var(--card-border)]">
+                    ${sec.items.map(it => {
+                      const st = state.sdStatus[it.id] || 'todo';
+                      const badge = st === 'ready' ? 'badge-success' : st === 'learning' ? 'badge-warning' : 'badge-muted';
+                      const label = st === 'ready' ? '✓ Ready' : st === 'learning' ? 'Learning' : 'Todo';
+                      const note = state.sdNotes[it.id] || '';
+                      return `
+                        <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                            <button type="button" data-cycle-sd="${it.id}" class="text-xs px-2.5 py-0.5 rounded-full font-medium shrink-0 mt-0.5 cursor-pointer ${badge}">
+                              ${label}
+                            </button>
+                            <div class="min-w-0">
+                              <div class="text-xs sm:text-sm text-[var(--foreground)]">${escapeHtml(it.title)}</div>
+                              ${it.focus === 'High' ? `<span class="text-xs text-[var(--primary)]">High interview frequency</span>` : ''}
+                            </div>
+                          </div>
+                          <input type="text" data-sd-note="${it.id}" value="${escapeHtml(note)}" placeholder="Notes / link / tradeoff..."
+                            class="sm:w-60 shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </section>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderProjects() {
+        const aiDone = AI_SKILLS.filter(a => state.aiDone[a.id]).length;
+        const aiPct = Math.round((aiDone / AI_SKILLS.length) * 100);
+
+        return `
+          <div class="space-y-4">
+            <!-- Two Portfolio Projects -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              ${PROJECTS.map(proj => {
+                const done = proj.milestones.filter(m => state.projDone[m.id]).length;
+                const pct = Math.round((done / proj.milestones.length) * 100);
+                return `
+                  <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 flex flex-col">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs px-2 py-0.5 rounded-full badge-primary font-medium">${escapeHtml(proj.subtitle)}</span>
+                        <span class="text-xs font-mono text-[var(--muted-foreground)]">${done}/${proj.milestones.length} (${pct}%)</span>
+                      </div>
+                      <h2 class="text-base font-semibold mt-2">${escapeHtml(proj.name)}</h2>
+                      <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">${escapeHtml(proj.why)}</p>
+                      <div class="flex flex-wrap gap-1.5 mt-2.5">
+                        ${proj.stack.map(s => `<span class="text-xs px-2 py-0.5 rounded badge-muted font-mono">${escapeHtml(s)}</span>`).join('')}
+                      </div>
+                      <div class="w-full h-1.5 rounded-full progress-track mt-3 overflow-hidden">
+                        <div class="h-full rounded-full" style="width:${pct}%; background:var(--chart-3);"></div>
+                      </div>
+                    </div>
+
+                    <div class="divide-y divide-[var(--card-border)] pt-1">
+                      ${proj.milestones.map((m, idx) => {
+                        const checked = !!state.projDone[m.id];
+                        return `
+                          <label class="py-2.5 flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" data-toggle-proj="${m.id}" ${checked ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4 mt-0.5 shrink-0" />
+                            <span class="text-xs leading-relaxed ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">
+                              <strong class="font-mono text-[var(--muted-foreground)]">M${idx + 1}.</strong> ${escapeHtml(m.title)}
+                            </span>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                  </section>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Applied AI Skills Checklist -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold">Production Applied AI Skill Checklist</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Focus on shipping reliable AI systems — not training models from scratch.</p>
+                </div>
+                <span class="text-xs font-mono badge-primary px-2.5 py-1 rounded-full">${aiDone}/${AI_SKILLS.length} (${aiPct}%)</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                ${AI_SKILLS.map(skill => {
+                  const checked = !!state.aiDone[skill.id];
+                  return `
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">
+                      <input type="checkbox" data-toggle-ai="${skill.id}" ${checked ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4 mt-0.5 shrink-0" />
+                      <span class="text-xs leading-relaxed ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(skill.title)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderSwitch() {
+        const stages = ['Wishlist', 'Referral Sent', 'Applied', 'OA / Assignment', 'Tech Rounds', 'HM / HR', 'Offer', 'Rejected'];
+        const doneCount = SWITCH_CHECKLIST.filter(s => state.switchDone[s.id]).length;
+
+        return `
+          <div class="space-y-4">
+            <!-- TCS 90-Day Notice Strategy -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold">TCS 90-Day Notice Period Playbook</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Two-wave strategy: Secure a GCC/MNC offer first to trigger resignation, then interview with product startups in your last 45 days.</p>
+                </div>
+                <span class="text-xs font-mono badge-primary px-2.5 py-1 rounded-full">${doneCount}/${SWITCH_CHECKLIST.length} done</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                ${SWITCH_CHECKLIST.map(item => {
+                  const checked = !!state.switchDone[item.id];
+                  return `
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">
+                      <input type="checkbox" data-toggle-switch="${item.id}" ${checked ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4 mt-0.5 shrink-0" />
+                      <div class="text-xs leading-relaxed">
+                        <span class="font-mono font-semibold text-[var(--primary)] mr-1">[${item.phase}]</span>
+                        <span class="${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(item.title)}</span>
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- Application Pipeline -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold">Job Application &amp; Referral Pipeline</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Track target companies, referrals, rounds, and offer leverage.</p>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)] font-mono">${state.applications.length} tracked</span>
+              </div>
+
+              <!-- Add Application Form -->
+              <form id="add-app-form" class="grid grid-cols-1 sm:grid-cols-6 gap-2 bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+                <input name="company" required placeholder="Company (e.g., Atlassian)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                <input name="role" required placeholder="Role (e.g., SDE-2 Java)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                <select name="bucket" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="GCC">GCC / Bank</option>
+                  <option value="Product">Product Co</option>
+                  <option value="Startup">AI / Startup</option>
+                </select>
+                <select name="referral" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="No">No Referral</option>
+                  <option value="Requested">Referral Requested</option>
+                  <option value="Yes">Referred</option>
+                </select>
+                <input name="ctc" placeholder="Range (e.g., 24-30 LPA)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+                <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-lg tab-active">+ Add Company</button>
+              </form>
+
+              <!-- Applications Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                      <th class="py-2 pr-3 font-medium">Company &amp; Role</th>
+                      <th class="py-2 px-2 font-medium">Type</th>
+                      <th class="py-2 px-2 font-medium">Referral</th>
+                      <th class="py-2 px-2 font-medium">Stage</th>
+                      <th class="py-2 px-2 font-medium">Target CTC</th>
+                      <th class="py-2 pl-2 font-medium text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)] text-xs">
+                    ${state.applications.length === 0 ? `
+                      <tr><td colspan="6" class="py-6 text-center text-[var(--muted-foreground)]">No companies added yet. Start building your Wave 1 GCC list!</td></tr>
+                    ` : state.applications.map(a => `
+                      <tr>
+                        <td class="py-2.5 pr-3">
+                          <div class="font-semibold text-[var(--foreground)]">${escapeHtml(a.company)}</div>
+                          <div class="text-[var(--muted-foreground)]">${escapeHtml(a.role)}${a.notes ? ' · ' + escapeHtml(a.notes) : ''}</div>
+                        </td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded badge-muted">${escapeHtml(a.bucket)}</span></td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded ${a.referral === 'Yes' ? 'badge-success' : 'badge-muted'}">${escapeHtml(a.referral)}</span></td>
+                        <td class="py-2.5 px-2">
+                          <select data-app-stage="${a.id}" class="text-xs px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                            ${stages.map(st => `<option value="${st}" ${a.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td class="py-2.5 px-2 font-mono text-[var(--foreground)]">${escapeHtml(a.ctc || '—')}</td>
+                        <td class="py-2.5 pl-2 text-right">
+                          <button type="button" data-del-app="${a.id}" class="text-xs text-[var(--error)] hover:underline">Remove</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function render() {
+        const stats = computeStats();
+        document.getElementById('start-date-input').value = state.startDate || '2026-12-28';
+        renderKpis(stats);
+        renderTabs();
+
+        const container = document.getElementById('tab-content');
+        if (state.activeTab === 'overview') container.innerHTML = renderOverview(stats);
+        else if (state.activeTab === 'schedule') container.innerHTML = renderSchedule();
+        else if (state.activeTab === 'dsa') container.innerHTML = renderDsa();
+        else if (state.activeTab === 'system') container.innerHTML = renderSystemDesign();
+        else if (state.activeTab === 'projects') container.innerHTML = renderProjects();
+        else if (state.activeTab === 'switch') container.innerHTML = renderSwitch();
+      }
+
+      // ---------- EXPORT HELPERS ----------
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function buildMarkdownSummary() {
+        const s = computeStats();
+        let md = `# 6-Month Backend + AI Switch Progress Report\n\n`;
+        md += `- **Start Date:** ${state.startDate}\n`;
+        md += `- **Overall Readiness:** ${s.overallPct}%\n`;
+        md += `- **DSA:** ${s.dsaSolved}/${s.dsaTotal} solved (${s.dsaRevised} revised)\n`;
+        md += `- **Java & System Design:** ${s.sdReady}/${s.sdTotal} interview-ready\n`;
+        md += `- **Projects & Applied AI:** ${s.projDoneCount}/${s.projTotal} milestones, ${s.aiDoneCount}/${s.aiTotal} AI skills\n\n`;
+        md += `## 24-Week Schedule\n`;
+        SCHEDULE_WEEKS.forEach(w => {
+          md += `- [${state.weekDone[w.week] ? 'x' : ' '}] **W${w.week} (${formatWeekDates(w.week)}) — ${w.title}**: DSA: ${w.dsa} | Backend/SD: ${w.backend} | Project: ${w.project}\n`;
+        });
+        return md;
+      }
+
+      // ---------- EVENT LISTENERS ----------
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      function syncThemeLabel() {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (themeBtn) themeBtn.textContent = isDark ? '☀ Light' : '☾ Dark';
+      }
+      syncThemeLabel();
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('preptracker_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          syncThemeLabel();
+        });
+      }
+
+      document.getElementById('toggle-tools-btn').addEventListener('click', () => {
+        document.getElementById('header-tools').classList.toggle('hidden');
+      });
+
+      document.getElementById('start-date-input').addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.startDate = e.target.value;
+          saveState();
+          render();
+          showToast('Start date updated for all 24 weeks');
+        }
+      });
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        downloadFile(`backend-ai-tracker-${state.startDate}.json`, JSON.stringify(state, null, 2), 'application/json');
+        showToast('Exported tracker backup (JSON)');
+      });
+
+      document.getElementById('export-md-btn').addEventListener('click', () => {
+        downloadFile(`6-month-progress-${state.startDate}.md`, buildMarkdownSummary(), 'text/markdown');
+        showToast('Downloaded Markdown progress summary');
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = { ...defaultState(), ...parsed };
+            saveState();
+            render();
+            showToast('Imported tracker backup');
+          } catch (err) {
+            showToast('Invalid JSON file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        if (confirm('Reset all tracker progress back to defaults? (Tip: Export JSON first if you want a backup.)')) {
+          state = defaultState();
+          saveState();
+          render();
+          showToast('Tracker reset');
+        }
+      });
+
+      document.getElementById('tab-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        render();
+      });
+
+      // Delegated events inside #tab-content
+      const contentEl = document.getElementById('tab-content');
+
+      contentEl.addEventListener('click', (e) => {
+        const dayBtn = e.target.closest('[data-toggle-day]');
+        if (dayBtn) {
+          const iso = dayBtn.dataset.toggleDay;
+          state.dailyChecks[iso] = !state.dailyChecks[iso];
+          saveState();
+          render();
+          return;
+        }
+
+        const schedBtn = e.target.closest('[data-sched-month]');
+        if (schedBtn) {
+          state.filters.schedMonth = schedBtn.dataset.schedMonth;
+          saveState();
+          render();
+          return;
+        }
+
+        const patBtn = e.target.closest('[data-dsa-pattern-pick]');
+        if (patBtn) {
+          const picked = patBtn.dataset.dsaPatternPick;
+          state.filters.dsaPattern = state.filters.dsaPattern === picked ? 'all' : picked;
+          saveState();
+          render();
+          return;
+        }
+
+        const cycleDsa = e.target.closest('[data-cycle-dsa]');
+        if (cycleDsa) {
+          const id = cycleDsa.dataset.cycleDsa;
+          const cur = state.dsaStatus[id] || 'todo';
+          state.dsaStatus[id] = cur === 'todo' ? 'solved' : cur === 'solved' ? 'revised' : 'todo';
+          saveState();
+          render();
+          return;
+        }
+
+        const cycleSd = e.target.closest('[data-cycle-sd]');
+        if (cycleSd) {
+          const id = cycleSd.dataset.cycleSd;
+          const cur = state.sdStatus[id] || 'todo';
+          state.sdStatus[id] = cur === 'todo' ? 'learning' : cur === 'learning' ? 'ready' : 'todo';
+          saveState();
+          render();
+          return;
+        }
+
+        if (e.target.id === 'toggle-add-dsa-btn') {
+          const form = document.getElementById('add-dsa-form');
+          if (form) form.classList.toggle('hidden');
+          return;
+        }
+
+        const delApp = e.target.closest('[data-del-app]');
+        if (delApp) {
+          const id = delApp.dataset.delApp;
+          state.applications = state.applications.filter(a => a.id !== id);
+          saveState();
+          render();
+          showToast('Removed from pipeline');
+          return;
+        }
+      });
+
+      contentEl.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.dataset.toggleWeek) {
+          state.weekDone[Number(t.dataset.toggleWeek)] = t.checked;
+          saveState();
+          render();
+          return;
+        }
+        if (t.dataset.toggleProj) {
+          state.projDone[t.dataset.toggleProj] = t.checked;
+          saveState();
+          render();
+          return;
+        }
+        if (t.dataset.toggleAi) {
+          state.aiDone[t.dataset.toggleAi] = t.checked;
+          saveState();
+          render();
+          return;
+        }
+        if (t.dataset.toggleSwitch) {
+          state.switchDone[t.dataset.toggleSwitch] = t.checked;
+          saveState();
+          render();
+          return;
+        }
+        if (t.id === 'dsa-diff-filter') {
+          state.filters.dsaDiff = t.value;
+          saveState();
+          render();
+          return;
+        }
+        if (t.id === 'dsa-status-filter') {
+          state.filters.dsaStatus = t.value;
+          saveState();
+          render();
+          return;
+        }
+        if (t.dataset.appStage) {
+          const app = state.applications.find(a => a.id === t.dataset.appStage);
+          if (app) {
+            app.stage = t.value;
+            saveState();
+            showToast(`Updated ${app.company} → ${t.value}`);
+          }
+          return;
+        }
+      });
+
+      contentEl.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t.id === 'dsa-search-input') {
+          state.filters.dsaSearch = t.value;
+          saveState();
+          // Re-render and preserve focus/caret
+          const pos = t.selectionStart;
+          render();
+          const next = document.getElementById('dsa-search-input');
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+          return;
+        }
+        if (t.dataset.dsaNote) {
+          state.dsaNotes[t.dataset.dsaNote] = t.value;
+          saveState();
+          return;
+        }
+        if (t.dataset.sdNote) {
+          state.sdNotes[t.dataset.sdNote] = t.value;
+          saveState();
+          return;
+        }
+      });
+
+      contentEl.addEventListener('submit', (e) => {
+        if (e.target.id === 'add-dsa-form') {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const title = String(fd.get('title') || '').trim();
+          if (!title) return;
+          state.customDsa.push({
+            id: 'custom-' + Date.now(),
+            patternId: String(fd.get('patternId') || 'arrays'),
+            title,
+            diff: String(fd.get('diff') || 'Medium'),
+            tag: 'Custom'
+          });
+          saveState();
+          render();
+          showToast('Added custom DSA problem');
+          return;
+        }
+        if (e.target.id === 'add-app-form') {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const company = String(fd.get('company') || '').trim();
+          const role = String(fd.get('role') || '').trim();
+          if (!company || !role) return;
+          state.applications.unshift({
+            id: 'app-' + Date.now(),
+            company,
+            role,
+            bucket: String(fd.get('bucket') || 'GCC'),
+            referral: String(fd.get('referral') || 'No'),
+            stage: 'Wishlist',
+            ctc: String(fd.get('ctc') || '').trim(),
+            notes: ''
+          });
+          saveState();
+          render();
+          showToast(`Added ${company} to pipeline`);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
